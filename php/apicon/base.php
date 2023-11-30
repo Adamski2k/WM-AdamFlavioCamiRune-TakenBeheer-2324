@@ -8,8 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
 }
 
 if(empty($_SERVER['HTTP_X_REQUESTED_WITH']) || !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && 
-    (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) !== 'be.stevenop'  &&
-     strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) !== 'be.ophalvens.mijnfantastischeapp')) { 
+    (strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) !== 'be.flavio'  &&
+     strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) !== 'be.flavio.mijnfantastischeapp')) { 
 } 
 
 if (!defined('INDEX')) {
