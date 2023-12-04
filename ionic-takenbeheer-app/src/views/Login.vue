@@ -42,14 +42,14 @@ const login = async () => {
         localStorage.setItem('username', username.value);
         router.push('/tabs/groepenoverzicht');
       } else {
-        loginError.value = 'Fout wachtwoord of gebruikersnaam';
+        loginError.value = 'Fout wachtwoord of gebruikersnaam.';
       }
     } else {
-      throw new Error('Inloggen mislukt');
+      throw new Error('Inloggen mislukt.');
     }
   } catch (error) {
     console.error('Login error:', error);
-    loginError.value = 'Er is een fout opgetreden bij het inloggen';
+    loginError.value = 'Er is een fout opgetreden bij het inloggen.';
   }
 };
 </script>
