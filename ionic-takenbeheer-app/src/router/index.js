@@ -10,7 +10,10 @@ const routes = [
     path: '/login',
     component: () => import('@/views/Login.vue')
   },
-
+  {
+    path: '/groepenoverzicht',
+    component: () => import('@/views/GroepenOverzicht.vue')
+  },
   {
     path: '/tabs/',
     component: TabsPage,
