@@ -20,19 +20,19 @@ const routes = [
     children: [
       {
         path: '',
-        redirect: '/tabs/tab1'
+        redirect: '/tabs/creategroup'
       },
       {
-        path: 'tab1',
+        path: 'creategroup',
         component: () => import('@/views/CreateGroupPage.vue')
       },
       {
-        path: 'tab2',
-        component: () => import('@/views/Tab2Page.vue')
+        path: 'groepenoverzicht',
+        component: () => import('@/views/GroepenOverzicht.vue')
       },
       {
-        path: 'tab3',
-        component: () => import('@/views/Tab3Page.vue')
+        path: 'userinfo',
+        component: () => import('@/views/UserInfo.vue')
       }
     ]
   }

@@ -40,7 +40,7 @@ const login = async () => {
     if (response.status === 200) {
       if (response.data.authenticated) {
         localStorage.setItem('username', username.value);
-        router.push('/groepenoverzicht');
+        router.push('/tabs/groepenoverzicht');
       } else {
         loginError.value = 'Fout wachtwoord of gebruikersnaam';
       }
