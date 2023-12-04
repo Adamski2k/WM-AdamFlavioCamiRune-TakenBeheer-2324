@@ -10,8 +10,8 @@
         <ion-item>
           <ion-label position="floating">Group Name</ion-label>
           <ion-input v-model="groupName" required></ion-input>
-        </ion-item>
         <ion-button expand="block" @click="createGroup">Create</ion-button>
+      </ion-item>
       </div>
     </ion-content>
   </ion-page>

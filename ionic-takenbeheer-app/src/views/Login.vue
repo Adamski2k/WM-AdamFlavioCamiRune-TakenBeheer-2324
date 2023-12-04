@@ -10,12 +10,10 @@
       <ion-item>
         <ion-label position="floating">Username</ion-label>
         <ion-input type="text" v-model="username"></ion-input>
-      </ion-item>
-      <ion-item>
         <ion-label position="floating">Password</ion-label>
         <ion-input type="password" v-model="password"></ion-input>
-      </ion-item>
       <ion-button expand="block" @click="login">Login</ion-button>
+    </ion-item>
       <ion-text color="danger" v-if="loginError">{{ loginError }}</ion-text>
     </ion-content>
   </ion-page>
