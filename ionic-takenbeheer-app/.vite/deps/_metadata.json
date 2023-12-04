@@ -1,0 +1,122 @@
+{
+  "hash": "aad7d5c0",
+  "browserHash": "cd7db1ee",
+  "optimized": {
+    "vue": {
+      "src": "../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
+      "file": "vue.js",
+      "fileHash": "b44c8a46",
+      "needsInterop": false
+    },
+    "@ionic/vue": {
+      "src": "../../node_modules/@ionic/vue/dist/index.js",
+      "file": "@ionic_vue.js",
+      "fileHash": "720d15a3",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "804d86d9",
+      "needsInterop": false
+    },
+    "vue-axios": {
+      "src": "../../node_modules/vue-axios/dist/vue-axios.esm.min.js",
+      "file": "vue-axios.js",
+      "fileHash": "1bbf1dbf",
+      "needsInterop": false
+    },
+    "@ionic/vue-router": {
+      "src": "../../node_modules/@ionic/vue-router/dist/index.js",
+      "file": "@ionic_vue-router.js",
+      "fileHash": "72c6c582",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "shadow-css-ZW2LSTQN": {
+      "file": "shadow-css-ZW2LSTQN.js"
+    },
+    "ios.transition-K3564UQU": {
+      "file": "ios__transition-K3564UQU.js"
+    },
+    "md.transition-PUZZW337": {
+      "file": "md__transition-PUZZW337.js"
+    },
+    "index3-H3IXJFCQ": {
+      "file": "index3-H3IXJFCQ.js"
+    },
+    "swipe-back-JJAD7OKD": {
+      "file": "swipe-back-JJAD7OKD.js"
+    },
+    "index9-HYNQ5LIY": {
+      "file": "index9-HYNQ5LIY.js"
+    },
+    "status-tap-AGVEHEPB": {
+      "file": "status-tap-AGVEHEPB.js"
+    },
+    "input-shims-6TRKQOBS": {
+      "file": "input-shims-6TRKQOBS.js"
+    },
+    "keyboard2-LYZG5WOO": {
+      "file": "keyboard2-LYZG5WOO.js"
+    },
+    "chunk-LUJIMVVC": {
+      "file": "chunk-LUJIMVVC.js"
+    },
+    "chunk-HF7MRCTQ": {
+      "file": "chunk-HF7MRCTQ.js"
+    },
+    "chunk-FCUYB5ZT": {
+      "file": "chunk-FCUYB5ZT.js"
+    },
+    "chunk-IQCKCRFU": {
+      "file": "chunk-IQCKCRFU.js"
+    },
+    "chunk-JUPHANMA": {
+      "file": "chunk-JUPHANMA.js"
+    },
+    "chunk-VLVIJUNS": {
+      "file": "chunk-VLVIJUNS.js"
+    },
+    "chunk-PYXSP3PG": {
+      "file": "chunk-PYXSP3PG.js"
+    },
+    "chunk-Y6ARIKS6": {
+      "file": "chunk-Y6ARIKS6.js"
+    },
+    "chunk-OQLCZVZQ": {
+      "file": "chunk-OQLCZVZQ.js"
+    },
+    "chunk-F3FX642Q": {
+      "file": "chunk-F3FX642Q.js"
+    },
+    "chunk-STSDGBGK": {
+      "file": "chunk-STSDGBGK.js"
+    },
+    "chunk-Q5YKPCMQ": {
+      "file": "chunk-Q5YKPCMQ.js"
+    },
+    "chunk-QNGQRF5U": {
+      "file": "chunk-QNGQRF5U.js"
+    },
+    "shadow-css-NAB7XVRG": {
+      "file": "shadow-css-NAB7XVRG.js"
+    },
+    "focus-visible-CZIUDUCX": {
+      "file": "focus-visible-CZIUDUCX.js"
+    },
+    "chunk-GHDA4234": {
+      "file": "chunk-GHDA4234.js"
+    },
+    "hardware-back-button-QCSDNFBU": {
+      "file": "hardware-back-button-QCSDNFBU.js"
+    },
+    "chunk-EYUY2RXX": {
+      "file": "chunk-EYUY2RXX.js"
+    },
+    "chunk-SSYGV25P": {
+      "file": "chunk-SSYGV25P.js"
+    }
+  }
+}
