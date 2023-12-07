@@ -9,8 +9,8 @@
       <div class="ion-padding">
         <ion-item>
           <ion-label position="floating">Group Name</ion-label>
-          <ion-input v-model="groupName" required></ion-input>
-        <ion-button expand="block" @click="createGroup">Create</ion-button>
+          <ion-input :value="groupName" @input="groupName = $event.target.value"></ion-input>
+        <ion-button expand="block" color="success" @click=(createGroup)>Create</ion-button>
       </ion-item>
       </div>
     </ion-content>
@@ -18,5 +18,32 @@
 </template>
 
 <script setup>
+import { ref, inject } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/vue';
+
+const axios = inject('axios') // inject axios
+
+const groupName = ref('');
+
+const createGroup = () => {
+  axios
+    .post('https://flaviomattioli.be/GroepWerk/createGroep.php',  {
+        name: groupName.value, 
+      })
+    .then(response => {
+      // controleer de response
+      console.log(response);
+      if(response.status !== 200) {
+        console.log(response.status);
+      } else {
+        // maak de velden leeg
+        groupName.value = '';
+      }
+    }) ;
+}
+const logGroup = () =>{
+  console.log(`group name: ${groupName.value}`);
+};
+
+
 </script>
