@@ -9,15 +9,11 @@ require 'apicon/dbcon.php';
 require 'apicon/base.php';
 
 
-if(!$stmt = $conn->prepare("UPDATE `TKusers` SET `username` = '?', `passwoord` = '?' WHERE `TKusers`.`username` = '?'")){
-   die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
+if(!$stmt = $conn->prepare("INSERT into TKgroep (groep_id,taskname) values (?,?)")){
+    die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
-/*
-if(!$stmt = $conn->prepare("insert into project (pj_naam, pj_omschrijving) values (?,?)")){
-   die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
-}
-*/
-if(!$stmt -> bind_param("ss", htmlentities($postvars['usernameNew']), $postvars['passwoord'], $postvars['usernameOld'])){
+
+if(!$stmt -> bind_param("s", htmlentities($postvars['groep_id'], $postvars['taskname']))){
     die('{"error":"Prepared Statement bind failed on bind","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 $stmt -> execute();
