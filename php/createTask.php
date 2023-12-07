@@ -13,7 +13,7 @@ if(!$stmt = $conn->prepare("INSERT into TKgroep (groep_id,taskname) values (?,?)
     die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 
-if(!$stmt -> bind_param("s", htmlentities($postvars['groep_id'], $postvars['taskname']))){
+if(!$stmt -> bind_param("is", htmlentities($postvars['groep_id'], $postvars['taskname']))){
     die('{"error":"Prepared Statement bind failed on bind","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 $stmt -> execute();
