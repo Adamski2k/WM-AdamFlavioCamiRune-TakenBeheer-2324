@@ -17,8 +17,8 @@
 
       <!-- Lijst van groepen -->
       <ion-list>
-        <ion-item v-for="groep in groepen" :key="groep.id">
-          <ion-label :title="groep.id">{{ groep.naam }}</ion-label>
+        <ion-item v-for="groep in groepen" :key="groep.name">
+          <ion-label>{{ groep.name }}</ion-label>
         </ion-item>
       </ion-list>
     </ion-content>
