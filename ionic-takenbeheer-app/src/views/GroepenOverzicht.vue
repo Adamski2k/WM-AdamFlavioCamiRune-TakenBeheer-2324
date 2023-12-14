@@ -24,7 +24,9 @@
               <ion-label>{{ groep.name }}</ion-label>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-searchbar v-model="zoekterm" @ionChange="filterLeden(groep.name)"></ion-searchbar>
+              <ion-select class="dropdown" placeholder="Select User" v-model="selectedUsername">
+                <ion-select-option v-for="user in users" :key="username" :value="username">{{username}}</ion-select-option>
+              </ion-select>
             </ion-col>
             <ion-col size="auto" class="center-content">
               <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
@@ -48,11 +50,29 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonBackdrop } from '@ionic/vue';
 
 const groepen = ref([]);
 
+// Ref for storing the list of users
+const users = ref([]);
+// Ref for storing the selected username
+const selectedUsername = ref('');
+
 const axios = inject('axios'); // inject axios
+
+const fetchUsers = () => {
+  // Implement the API call to fetch users
+  // Replace with your actual API endpoint
+  axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
+    .then((response) => {
+      // Assuming the response data is an array of usernames
+      users.value = response.data; // You may need to adjust if your response structure is different
+    })
+    .catch((error) => {
+      console.error('Error fetching users:', error);
+    });
+};
 
 // Functie om groepen op te halen van de ingelogde gebruiker
 const getGroepen = () => {
@@ -84,6 +104,7 @@ const getGroepen = () => {
 
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
+onMounted(fetchUsers);
 </script>
 
 <style scoped>
