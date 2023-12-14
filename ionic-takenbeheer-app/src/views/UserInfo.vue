@@ -72,6 +72,8 @@ const processImage = (file) => {
 
         profileImage.value = canvas.toDataURL('image/jpeg');
 
+        console.log("start upload");
+
         uploadImageToServer(profileImage.value);
       };
       img.src = reader.result;
@@ -82,6 +84,7 @@ const processImage = (file) => {
 
 const uploadImageToServer = async (imageData) => {
   const username = localStorage.getItem('username');
+  console.log("upload");
 
   try {
     const response = await fetch('https://flaviomattioli.be/GroepWerk/uploadpfp.php', {
@@ -91,7 +94,7 @@ const uploadImageToServer = async (imageData) => {
       },
       body: JSON.stringify({
         username: username,
-        image: imageData.split(',')[1],
+        pfp: imageData,
       }),
     });
 
@@ -104,6 +107,7 @@ const uploadImageToServer = async (imageData) => {
   } catch (error) {
     console.error('Fout bij het communiceren met de server:', error);
   }
+  console.log("end");
 };
 
 const fetchProfileImage = (username) => {
@@ -116,13 +120,13 @@ const fetchProfileImage = (username) => {
         profileImage.value = data.image;
       } else {
         // Als er een fout is opgetreden bij het ophalen van de profielfoto, gebruik de standaardfoto
-        profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+        profileImage.value = 'https://flaviomattioli.be/GroepWerk/foto/defaultpfp.png';
       }
     })
     .catch(error => {
       console.error('Fout bij het ophalen van de profielfoto:', error);
       // Als er een fout optreedt, gebruik de standaardfoto
-      profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+      profileImage.value = 'https://flaviomattioli.be/GroepWerk/foto/defaultpfp.png';
     });
 };
 </script>
