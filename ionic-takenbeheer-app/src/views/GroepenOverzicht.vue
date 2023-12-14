@@ -25,7 +25,7 @@
             </ion-col>
             <ion-col size="auto" class="center-content">
               <ion-select class="dropdown" placeholder="Select User" v-model="selectedUsername">
-                <ion-select-option v-for="user in users" :key="username" :value="username">{{username}}</ion-select-option>
+                <ion-select-option v-for="user in users" :key="user.username" :value="user.username">{{user.username}}</ion-select-option>
               </ion-select>
             </ion-col>
             <ion-col size="auto" class="center-content">
@@ -67,7 +67,8 @@ const fetchUsers = () => {
   axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
     .then((response) => {
       // Assuming the response data is an array of usernames
-      users.value = response.data; // You may need to adjust if your response structure is different
+      users.value = response.data.data; // You may need to adjust if your response structure is different
+      console.log('Fetched users:', users.value);
     })
     .catch((error) => {
       console.error('Error fetching users:', error);

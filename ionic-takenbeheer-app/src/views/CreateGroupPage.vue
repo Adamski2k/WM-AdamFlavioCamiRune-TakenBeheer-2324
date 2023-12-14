@@ -10,7 +10,7 @@
         <ion-item>
           <ion-label position="floating">Group Name</ion-label>
           <ion-input :value="groupName" @input="groupName = $event.target.value"></ion-input>
-        <ion-button expand="block" color="success" @click=(createGroup)>Create</ion-button>
+          <ion-button expand="block" color="success" @click="() => { createGroup(); logGroup(); }">Create</ion-button>
       </ion-item>
       </div>
     </ion-content>
@@ -26,9 +26,11 @@ const axios = inject('axios') // inject axios
 const groupName = ref('');
 
 const createGroup = () => {
+  const username = localStorage.getItem('username');
   axios
     .post('https://flaviomattioli.be/GroepWerk/createGroep.php',  {
         name: groupName.value, 
+        username: username
       })
     .then(response => {
       // controleer de response
@@ -42,8 +44,8 @@ const createGroup = () => {
     }) ;
 }
 const logGroup = () =>{
-  console.log(`group name: ${groupName.value}`);
+  const username = localStorage.getItem('username');
+  console.log(`group name: ${groupName.value} username: ${username}`);
 };
-
 
 </script>
