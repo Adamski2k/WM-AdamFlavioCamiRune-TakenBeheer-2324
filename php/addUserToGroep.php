@@ -9,11 +9,11 @@ require 'apicon/dbcon.php';
 require 'apicon/base.php';
 
 
-if(!$stmt = $conn->prepare("INSERT into TKgroepUser (groep_id,name) values (?,?)")){
+if(!$stmt = $conn->prepare("INSERT into TKgroepUser (groep_id,username) values (?,?)")){
     die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 
-if(!$stmt -> bind_param("s", htmlentities($postvars['groep_id'], $postvars['name']))){
+if(!$stmt -> bind_param("s", htmlentities($postvars['groep_id'], $postvars['username']))){
     die('{"error":"Prepared Statement bind failed on bind","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 $stmt -> execute();
