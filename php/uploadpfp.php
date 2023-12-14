@@ -1,14 +1,17 @@
 <?php
 header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Allow-Methods: POST');
 header('Content-Type: application/json');
 
 define('INDEX', true);
 require 'apicon/dbcon.php';
+require 'apicon/base.php';
 
 $postdata = json_decode(file_get_contents("php://input"));
 
 $username = isset($postdata->username) ? htmlspecialchars($postdata->username) : '';
-$imageData = isset($postdata->image) ? $postdata->image : '';
+$imageData = isset($postdata->pfp) ? $postdata->pfp : '';
 
 if (empty($username) || empty($imageData)) {
     echo json_encode(['status' => 'fail', 'error' => 'Invalid parameters']);
@@ -18,7 +21,7 @@ if (empty($username) || empty($imageData)) {
 $imageData = base64_decode($imageData);
 
 $stmt = $conn->prepare("UPDATE TKusers SET pfp = ? WHERE username = ?");
-if(!$stmt->bind_param("ss", htmlentities($postvars['pfp'],$postvars['username']))){
+if(!$stmt->bind_param("ss", $imageData, $username)){
     die('{"error":"Prepared Statement bind failed on bind","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 

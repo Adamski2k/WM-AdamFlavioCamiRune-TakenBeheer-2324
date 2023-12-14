@@ -4,6 +4,7 @@ header('Content-Type: application/json');
 
 define('INDEX', true);
 require 'apicon/dbcon.php';
+require 'apicon/base.php';
 
 $username = isset($_GET['username']) ? htmlspecialchars($_GET['username']) : '';
 
