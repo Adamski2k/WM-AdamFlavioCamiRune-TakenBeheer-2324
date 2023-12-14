@@ -18,7 +18,26 @@
       <!-- Lijst van groepen -->
       <ion-list>
         <ion-item v-for="groep in groepen" :key="groep.name">
-          <ion-label>{{ groep.name }}</ion-label>
+          <ion-row>
+            <ion-col size="auto">
+              <ion-label>{{ groep.name }}</ion-label>
+            </ion-col>
+            <ion-col>
+              <ion-searchbar v-model="zoekterm" @ionChange="filterLeden(groep.name)"></ion-searchbar>
+            </ion-col>
+            <ion-col size="auto">
+              <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
+            </ion-col>
+          </ion-row>
+          <ion-row v-if="groep.name === geselecteerdeGroep">
+            <ion-col size="12">
+              <ion-list>
+                <ion-item v-for="lid in gefilterdeLeden" :key="lid" @click="selecteerLid(lid)">
+                  <ion-label>{{ lid }}</ion-label>
+                </ion-item>
+              </ion-list>
+            </ion-col>
+          </ion-row>
         </ion-item>
       </ion-list>
     </ion-content>
