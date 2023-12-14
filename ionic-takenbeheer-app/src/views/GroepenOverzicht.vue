@@ -13,19 +13,20 @@
       </ion-header>
 
       <!-- Knop voor het ophalen van groepen -->
-      <ion-button @click="getGroepen">Ophalen gegevens groepen</ion-button>
+      <ion-button class="buttons" @click="getGroepen">Ophalen gegevens groepen</ion-button>
 
       <!-- Lijst van groepen -->
       <ion-list>
+        <ion-label class="labels">Groepen</ion-label>
         <ion-item v-for="groep in groepen" :key="groep.name">
-          <ion-row>
-            <ion-col size="auto">
+          <ion-row class="align-items-stretch">
+            <ion-col size="auto" class="center-content">
               <ion-label>{{ groep.name }}</ion-label>
             </ion-col>
-            <ion-col>
+            <ion-col size="auto" class="center-content">
               <ion-searchbar v-model="zoekterm" @ionChange="filterLeden(groep.name)"></ion-searchbar>
             </ion-col>
-            <ion-col size="auto">
+            <ion-col size="auto" class="center-content">
               <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
             </ion-col>
           </ion-row>
@@ -43,6 +44,7 @@
     </ion-content>
   </ion-page>
 </template>
+
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
@@ -83,3 +85,7 @@ const getGroepen = () => {
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
 </script>
+
+<style scoped>
+@import 'src/css/GroepenOverzicht.scss';
+</style>
