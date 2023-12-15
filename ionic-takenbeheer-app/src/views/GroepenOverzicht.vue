@@ -24,21 +24,15 @@
               <ion-label>{{ groep.name }}</ion-label>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-select class="dropdown" placeholder="Select User" v-model="selectedUsername">
-                <ion-select-option v-for="user in users" :key="user.username" :value="user.username">{{user.username}}</ion-select-option>
+              <ion-select class="dropdown" placeholder="Select User" v-model="groep.selectedUser">
+                <ion-select-option v-for="user in users" :key="user.username" :value="user.username">{{ user.username }}</ion-select-option>
               </ion-select>
             </ion-col>
             <ion-col size="auto" class="center-content">
               <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
             </ion-col>
-          </ion-row>
-          <ion-row v-if="groep.name === geselecteerdeGroep">
-            <ion-col size="12">
-              <ion-list>
-                <ion-item v-for="lid in gefilterdeLeden" :key="lid" @click="selecteerLid(lid)">
-                  <ion-label>{{ lid }}</ion-label>
-                </ion-item>
-              </ion-list>
+            <ion-col size="auto" class="center-content">
+              <ion-button @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
             </ion-col>
           </ion-row>
         </ion-item>
@@ -56,8 +50,6 @@ const groepen = ref([]);
 
 // Ref for storing the list of users
 const users = ref([]);
-// Ref for storing the selected username
-const selectedUsername = ref('');
 
 const axios = inject('axios'); // inject axios
 
@@ -74,6 +66,24 @@ const fetchUsers = () => {
       console.error('Error fetching users:', error);
     });
 };
+
+const verwijderGebruikerUitGroep = (groep) => {
+  // Log de waarden voor debugging doeleinden
+  console.log('Verwijderen:', groep.selectedUser, 'uit groep:', groep.name);
+
+  const gebruikersnaam = groep.selectedUser;
+  const groepsnaam = groep.name;
+
+  axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', { gebruikersnaam, groepsnaam })
+  .then(response => {
+    // Verwerk de response
+    getGroepen(); // Herlaad de groepen na verwijdering
+  })
+  .catch(error => {
+    // Verwerk eventuele fouten
+  });
+};
+
 
 // Functie om groepen op te halen van de ingelogde gebruiker
 const getGroepen = () => {
