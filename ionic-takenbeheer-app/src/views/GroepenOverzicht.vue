@@ -13,25 +13,77 @@
       </ion-header>
 
       <!-- Knop voor het ophalen van groepen -->
-      <ion-button @click="getGroepen">Ophalen gegevens groepen</ion-button>
+      <ion-button class="buttons" @click="getGroepen">Ophalen gegevens groepen</ion-button>
 
       <!-- Lijst van groepen -->
       <ion-list>
+        <ion-label class="labels">Groepen</ion-label>
         <ion-item v-for="groep in groepen" :key="groep.name">
-          <ion-label>{{ groep.name }}</ion-label>
+          <ion-row class="align-items-stretch">
+            <ion-col size="auto" class="center-content">
+              <ion-label>{{ groep.name }}</ion-label>
+            </ion-col>
+            <ion-col size="auto" class="center-content">
+              <ion-select class="dropdown" placeholder="Select User" v-model="groep.selectedUser">
+                <ion-select-option v-for="user in users" :key="user.username" :value="user.username">{{ user.username }}</ion-select-option>
+              </ion-select>
+            </ion-col>
+            <ion-col size="auto" class="center-content">
+              <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
+            </ion-col>
+            <ion-col size="auto" class="center-content">
+              <ion-button @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+            </ion-col>
+          </ion-row>
         </ion-item>
       </ion-list>
     </ion-content>
   </ion-page>
 </template>
 
+
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonBackdrop } from '@ionic/vue';
 
 const groepen = ref([]);
 
+// Ref for storing the list of users
+const users = ref([]);
+
 const axios = inject('axios'); // inject axios
+
+const fetchUsers = () => {
+  // Implement the API call to fetch users
+  // Replace with your actual API endpoint
+  axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
+    .then((response) => {
+      // Assuming the response data is an array of usernames
+      users.value = response.data.data; // You may need to adjust if your response structure is different
+      console.log('Fetched users:', users.value);
+    })
+    .catch((error) => {
+      console.error('Error fetching users:', error);
+    });
+};
+
+const verwijderGebruikerUitGroep = (groep) => {
+  // Log de waarden voor debugging doeleinden
+  console.log('Verwijderen:', groep.selectedUser, 'uit groep:', groep.name);
+
+  const gebruikersnaam = groep.selectedUser;
+  const groepsnaam = groep.name;
+
+  axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', { gebruikersnaam, groepsnaam })
+  .then(response => {
+    // Verwerk de response
+    getGroepen(); // Herlaad de groepen na verwijdering
+  })
+  .catch(error => {
+    // Verwerk eventuele fouten
+  });
+};
+
 
 // Functie om groepen op te halen van de ingelogde gebruiker
 const getGroepen = () => {
@@ -63,4 +115,9 @@ const getGroepen = () => {
 
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
+onMounted(fetchUsers);
 </script>
+
+<style scoped>
+@import 'src/css/GroepenOverzicht.scss';
+</style>
