@@ -6,7 +6,7 @@
       </IonToolbar>
     </IonHeader>
 
-    <IonContent class="ion-padding ion-text-center" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <IonContent class="ion-padding ion-text-center">
       <!-- Toon de geüploade profielfoto of de standaardfoto -->
       <img v-if="profileImage" class="profile-image" :src="profileImage" alt="" />
       <img v-else class="profile-image" src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Default Profile" />
@@ -15,6 +15,9 @@
 
       <!-- Input voor het uploaden van profielfoto -->
       <IonButton @click="openFilePicker">Kies foto</IonButton>
+
+      <!-- Button for capturing photo using camera -->
+      <IonButton @click="openCamera">Maak foto</IonButton>
     </IonContent>
   </IonPage>
 </template>
@@ -22,6 +25,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/vue';
+import { Camera, CameraResultType } from '@capacitor/camera';
 
 const username = ref("");
 const profileImage = ref(null);
@@ -46,6 +50,23 @@ const openFilePicker = () => {
     processImage(file);
   });
   input.click();
+};
+
+const openCamera = async () => {
+  try {
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: false,
+      resultType: CameraResultType.DataUrl,
+    });
+
+    profileImage.value = image.dataUrl;
+
+    console.log("start upload");
+    uploadImageToServer(profileImage.value);
+  } catch (error) {
+    console.error('Error capturing photo from camera:', error);
+  }
 };
 
 const processImage = (file) => {
