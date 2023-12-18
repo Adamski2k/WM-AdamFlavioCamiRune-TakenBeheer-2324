@@ -2,7 +2,7 @@
   <IonPage>
     <IonHeader>
       <IonToolbar>
-        <IonTitle>User Information</IonTitle>
+        <IonTitle>User Info</IonTitle>
       </IonToolbar>
     </IonHeader>
 
