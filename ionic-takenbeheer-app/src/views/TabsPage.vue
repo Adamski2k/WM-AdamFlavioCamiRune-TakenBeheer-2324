@@ -17,6 +17,11 @@
           <ion-icon aria-hidden="true" :icon="peopleCircleOutline" />
           <ion-label>User Info</ion-label>
         </ion-tab-button>
+
+        <ion-tab-button tab="taken" href="/tabs/taken">
+          <ion-icon aria-hidden="true" :icon="clipboardOutline" />
+          <ion-label>Taken</ion-label>
+        </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
   </ion-page>
@@ -24,5 +29,5 @@
 
 <script setup>
 import { IonTabBar, IonTabButton, IonTabs, IonLabel, IonIcon, IonPage, IonRouterOutlet } from '@ionic/vue';
-import { newspaperOutline, peopleCircleOutline, addCircleOutline } from 'ionicons/icons';
+import { newspaperOutline, peopleCircleOutline, addCircleOutline, clipboardOutline } from 'ionicons/icons';
 </script>

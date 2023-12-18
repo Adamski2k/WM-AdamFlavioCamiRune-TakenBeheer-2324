@@ -1,25 +1,4 @@
 <template>
-  <IonPage>
-    <IonHeader>
-      <IonToolbar>
-        <IonTitle>User Info</IonTitle>
-      </IonToolbar>
-    </IonHeader>
-
-    <IonContent class="ion-padding ion-text-center">
-      <!-- Toon de geüploade profielfoto of de standaardfoto -->
-      <img v-if="profileImage" class="profile-image" :src="profileImage" alt="" />
-      <img v-else class="profile-image" src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Default Profile" />
-
-      <IonTitle size="large">{{ username }}</IonTitle>
-
-      <!-- Input voor het uploaden van profielfoto -->
-      <IonButton @click="openFilePicker">Kies foto</IonButton>
-
-      <!-- Button for capturing photo using camera -->
-      <IonButton @click="openCamera">Maak foto</IonButton>
-    </IonContent>
-  </IonPage>
 </template>
 
 <script setup>
