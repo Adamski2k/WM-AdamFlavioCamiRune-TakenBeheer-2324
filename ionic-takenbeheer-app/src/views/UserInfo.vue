@@ -153,24 +153,5 @@ const fetchProfileImage = (username) => {
 </script>
 
 <style scoped>
-.ion-padding {
-  padding: 16px;
-}
-
-.ion-text-center {
-  text-align: center;
-}
-
-.profile-image {
-  max-width: 250px;
-  max-height: 250px;
-  border-radius: 50%;
-  margin-bottom: 10px;
-}
-
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
+@import 'src/css/UserInfo.scss';
 </style>
