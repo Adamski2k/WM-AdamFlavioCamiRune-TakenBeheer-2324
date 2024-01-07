@@ -8,7 +8,7 @@ define ('INDEX', true);
 require 'apicon/dbcon.php';
 require 'apicon/base.php';
 
-if (!$stmt = $conn->prepare("SELECT g.name FROM TKgroepUser gu JOIN TKgroep g ON gu.groep_id = g.groep_id WHERE gu.username = ?")) {
+if (!$stmt = $conn->prepare("SELECT g.name, g.groep_id FROM TKgroepUser gu JOIN TKgroep g ON gu.groep_id = g.groep_id WHERE gu.username = ?")) {
     die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 
