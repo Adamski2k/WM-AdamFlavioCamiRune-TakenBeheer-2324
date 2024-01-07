@@ -10,7 +10,7 @@
         <ion-item>
           <ion-label position="floating">Group Name</ion-label>
           <ion-input :value="groupName" @input="groupName = $event.target.value"></ion-input>
-          <ion-button expand="block" color="success" @click="() => { createGroup(); logGroup(); }">Create</ion-button>
+          <ion-button expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Create</ion-button>
       </ion-item>
       </div>
     </ion-content>
@@ -20,6 +20,7 @@
 <script setup>
 import { ref, inject } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/vue';
+import { Haptics, ImpactStyle } from '@capacitor/haptics'; 
 
 const axios = inject('axios') // inject axios
 
@@ -46,6 +47,10 @@ const createGroup = () => {
 const logGroup = () =>{
   const username = localStorage.getItem('username');
   console.log(`group name: ${groupName.value} username: ${username}`);
+};
+
+const hapticsImpactLight = async () => {
+  await Haptics.vibrate();
 };
 
 </script>

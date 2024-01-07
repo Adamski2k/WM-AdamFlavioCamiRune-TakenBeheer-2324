@@ -2,5 +2,8 @@
   "devDependencies": {
     "sass": "^1.69.5",
     "sass-loader": "^13.3.2"
+  },
+  "dependencies": {
+    "@capacitor/haptics": "^5.0.6"
   }
 }
