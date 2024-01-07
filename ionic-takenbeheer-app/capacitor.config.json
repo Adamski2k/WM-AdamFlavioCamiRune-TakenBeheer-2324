@@ -1,6 +1,6 @@
 {
-  "appId": "io.ionic.starter",
-  "appName": "Ionic 7 test app",
+  "appId": "be.flaviomattioli.takenbeheer",
+  "appName": "Takenbeheer",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

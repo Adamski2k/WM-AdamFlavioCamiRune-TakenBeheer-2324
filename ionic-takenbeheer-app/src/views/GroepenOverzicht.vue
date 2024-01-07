@@ -119,5 +119,5 @@ onMounted(fetchUsers);
 </script>
 
 <style scoped>
-@import 'src/css/GroepenOverzicht.scss';
+@import '../css/GroepenOverzicht.scss';
 </style>

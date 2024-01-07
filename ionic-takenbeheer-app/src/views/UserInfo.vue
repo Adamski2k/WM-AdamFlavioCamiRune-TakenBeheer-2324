@@ -153,5 +153,5 @@ const fetchProfileImage = (username) => {
 </script>
 
 <style scoped>
-@import 'src/css/UserInfo.scss';
+@import '../css/UserInfo.scss';
 </style>
