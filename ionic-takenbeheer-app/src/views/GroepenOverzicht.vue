@@ -24,15 +24,18 @@
               <ion-label>{{ groep.name }}</ion-label>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-select class="dropdown" placeholder="Select User" v-model="groep.selectedUser">
+              <ion-select class="dropdown" placeholder="Select User" v-model="groep.selectedUser" >
                 <ion-select-option v-for="user in users" :key="user.username" :value="user.username">{{ user.username }}</ion-select-option>
               </ion-select>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-button @click="voegLidToe(groep.name, geselecteerdLid)">Voeg Toe</ion-button>
+              <ion-button @click="voegLidToe(groep.groep_id, groep.selectedUser)">Voeg Toe</ion-button>
+            </ion-col>
+            <ion-col size="auto" class="center-content">  
+              <ion-button @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-button @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+              <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Selecteer Groep</ion-button>
             </ion-col>
           </ion-row>
         </ion-item>
@@ -44,9 +47,12 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonBackdrop } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
+
 
 const groepen = ref([]);
+
+const groupids = ref([]);
 
 // Ref for storing the list of users
 const users = ref([]);
@@ -54,8 +60,6 @@ const users = ref([]);
 const axios = inject('axios'); // inject axios
 
 const fetchUsers = () => {
-  // Implement the API call to fetch users
-  // Replace with your actual API endpoint
   axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
     .then((response) => {
       // Assuming the response data is an array of usernames
@@ -67,6 +71,11 @@ const fetchUsers = () => {
     });
 };
 
+const fetchGroupId = (groupId) => {
+   console.log('Group ID:', groupId)
+   localStorage.setItem('groupId', groupId); // Save groupId to local storage
+};
+
 const verwijderGebruikerUitGroep = (groep) => {
   // Log de waarden voor debugging doeleinden
   console.log('Verwijderen:', groep.selectedUser, 'uit groep:', groep.name);
@@ -76,14 +85,11 @@ const verwijderGebruikerUitGroep = (groep) => {
 
   axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', { gebruikersnaam, groepsnaam })
   .then(response => {
-    // Verwerk de response
     getGroepen(); // Herlaad de groepen na verwijdering
   })
   .catch(error => {
-    // Verwerk eventuele fouten
   });
 };
-
 
 // Functie om groepen op te halen van de ingelogde gebruiker
 const getGroepen = () => {
@@ -116,6 +122,23 @@ const getGroepen = () => {
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
 onMounted(fetchUsers);
+
+const voegLidToe = (groupId, selectedUser) => {
+  console.log('Selected User:', selectedUser, 'Group ID:', groupId);
+
+  const postData = new FormData();
+      postData.append('User', selectedUser);
+      postData.append('Group', groupId);
+
+      axios.post('https://flaviomattioli.be/GroepWerk/addUserToGroep.php', postData)
+        .then((response) => {
+          console.log('User added to group:', response.data);
+        })
+        .catch((error) => {
+          console.error('Error adding user to group:', error);
+        });
+}
+
 </script>
 
 <style scoped>
