@@ -47,7 +47,7 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop } from '@ionic/vue';
 
 
 const groepen = ref([]);
@@ -62,8 +62,8 @@ const axios = inject('axios'); // inject axios
 const fetchUsers = () => {
   axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
     .then((response) => {
-      // Assuming the response data is an array of usernames
-      users.value = response.data.data; // You may need to adjust if your response structure is different
+      // response data is array van usernames
+      users.value = response.data.data; 
       console.log('Fetched users:', users.value);
     })
     .catch((error) => {
@@ -73,7 +73,7 @@ const fetchUsers = () => {
 
 const fetchGroupId = (groupId) => {
    console.log('Group ID:', groupId)
-   localStorage.setItem('groupId', groupId); // Save groupId to local storage
+   localStorage.setItem('groupId', groupId); // Save groupId naar local storage
 };
 
 const verwijderGebruikerUitGroep = (groep) => {
