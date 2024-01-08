@@ -1,76 +1,115 @@
 .ion-page {
-    --ion-background-color: #1F1F1F;
-    --ion-text-color: #ffffff;
-  }
-  
+  --ion-background-color: #1F1F1F;
+  --ion-text-color: #ffffff;
+}
+
 .ion-header {
-    --background: #f8f8f8;
-  }
-  
+  --background: #f8f8f8;
+}
+
 .ion-toolbar ion-title {
-    color: var(--ion-text-color);
-    font-size: 1.2rem;
-    text-align: center;
-  }
-  
-  .ion-content .login-container {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
-  }
-  
-  .ion-content .login-container ion-item {
-    margin-bottom: 20px;
-    --background: #ffffff;
-    --border-color: transparent;
-    --border-radius: 8px;
-    --padding-start: 8px;
-    --padding-end: 8px;
-    --placeholder-color: #c0c0c0;
-  }
-  
-  .ion-content .login-container ion-item ion-label {
-    color: var(--ion-text-color);
-    font-size: 0.8rem;
-  }
-  
-  .ion-content .login-container ion-item ion-label.ion-floating-label {
-    font-size: 0.8rem;
-  }
-  
-  .ion-content .login-container ion-item ion-input {
-    font-size: 1rem;
-    --color: var(--ion-text-color);
-  }
-  
-  .ion-content .login-container ion-button {
-    margin-top: 20px;
-    --background: #000000;
-    --color: #ffffff;
-    --border-radius: 8px;
-  }
-  
-  .ion-content .login-container ion-text[color="danger"] {
-    color: #ff3b30;
-  }
-  
-  .ion-content .login-container a {
-    color: #387ef5;
-  }
-  
-  .ion-content .login-container .ion-text-center {
-    text-align: center;
-  }
-  
-  .logo-spin-container {
-    text-align: center;
-  }
-  
-  .logo-spin-container .logo-spin {
-    width: 250px;
-    height: auto;
-  }
-  
+  color: var(--ion-text-color);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.ion-content .login-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.ion-content .login-container ion-item {
+  margin-bottom: 20px;
+  --background: #ffffff;
+  --border-color: transparent;
+  --border-radius: 8px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --placeholder-color: #c0c0c0;
+}
+
+.ion-content .login-container ion-item ion-label {
+  color: var(--ion-text-color);
+  font-size: 0.8rem;
+}
+
+.ion-content .login-container ion-item ion-input {
+  font-size: 1rem;
+  --color: var(--ion-text-color);
+}
+
+.ion-content .login-container ion-button {
+  margin-top: 20px;
+  --background: #000000;
+  --color: #ffffff;
+  --border-radius: 8px;
+}
+
+.ion-content .login-container ion-button.fill-clear {
+  --background: transparent;
+  --color: #387ef5;
+  padding: 0;
+}
+
+.ion-content .login-container ion-text[color="danger"] {
+  color: #ff3b30;
+}
+
+.ion-content .login-container .welcome-title,
+.ion-content .login-container .welcome-message {
+  font-size: 1rem;
+  color: var(--ion-text-color);
+}
+
+.ion-content .login-container .welcome-title {
+  font-weight: bold;
+}
+
+.ion-content .login-container .ion-text-center {
+  text-align: center;
+}
+
+.logo-spin-container {
+  text-align: center;
+}
+
+.logo-spin-container .logo-spin {
+  width: 250px;
+  height: auto;
+}
+
+.welcome-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-title, .welcome-message {
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: 1.2rem; 
+  font-weight: bold; 
+  margin-bottom: 8px; 
+}
+
+.welcome-message {
+  font-size: 1rem;
+}
+
+.register-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-text {
+  margin-bottom: 8px;
+  text-align: center;
+}
