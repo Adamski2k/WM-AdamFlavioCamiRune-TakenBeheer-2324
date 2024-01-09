@@ -32,10 +32,10 @@
               <ion-button @click="voegLidToe(groep.groep_id, groep.selectedUser)">Voeg Toe</ion-button>
             </ion-col>
             <ion-col size="auto" class="center-content">  
-              <ion-button @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+              <ion-button color="danger" @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Selecteer Groep</ion-button>
+              <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Bekijk Taken</ion-button>
             </ion-col>
           </ion-row>
         </ion-item>
@@ -47,8 +47,10 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop } from '@ionic/vue';
 
+const router = useRouter();
 
 const groepen = ref([]);
 
@@ -74,6 +76,7 @@ const fetchUsers = () => {
 const fetchGroupId = (groupId) => {
    console.log('Group ID:', groupId)
    localStorage.setItem('groupId', groupId); // Save groupId naar local storage
+   router.push('/tabs/taken'); // Navigeert op het drukken van de knop naar de taken pagina.
 };
 
 const verwijderGebruikerUitGroep = (groep) => {
@@ -85,7 +88,7 @@ const verwijderGebruikerUitGroep = (groep) => {
 
   axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', { gebruikersnaam, groepsnaam })
   .then(response => {
-    getGroepen(); // Herlaad de groepen na verwijdering
+    getGroepen();
   })
   .catch(error => {
   });

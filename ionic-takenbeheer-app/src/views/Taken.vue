@@ -12,8 +12,6 @@
           </ion-toolbar>
           </ion-header>
 
-            <!-- Knop voor het ophalen van taken -->
-            <ion-button class="buttons" @click="getTasks">Ophalen gegevens taken</ion-button>
             <ion-list>
               <ion-label class="labels">Taken</ion-label>
             </ion-list>
@@ -30,12 +28,13 @@
   </template>
   
 <script setup>
-import { ref, inject, onMounted } from 'vue';
+import { ref, inject, onMounted, watchEffect } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
 
 const axios = inject('axios'); // inject axios
 
   const taken = ref([]);
+
   const getTasks = () => {
   const groepid = localStorage.getItem('groupId');
   console.log(groepid)
@@ -63,6 +62,9 @@ const axios = inject('axios'); // inject axios
 
 onMounted(getTasks);
 
-onMounted(getTasks);
+watchEffect(() => {
+  localStorage.getItem('groupId');
+  getTasks();
+});
   </script>
   
