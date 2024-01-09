@@ -11,7 +11,7 @@
           <ion-label position="floating">Group Name</ion-label>
           <ion-input :value="groupName" @input="groupName = $event.target.value"></ion-input>
           <ion-button id="create-group" expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Create</ion-button>
-          <ion-toast trigger="create-group" message="Groep aangemaakt!" :duration="5000"></ion-toast>
+          <ion-toast trigger="create-group" cssClass="green-toast" message="Groep aangemaakt!" :duration="5000"></ion-toast>
       </ion-item>
       </div>
     </ion-content>
