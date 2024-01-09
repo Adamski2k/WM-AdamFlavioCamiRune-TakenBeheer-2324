@@ -1,4 +1,9 @@
-.green.toast {
+.green-toast { // Gebruiken voor positieve notificaties.
 --background: green;
 --color: white;
 }   
+
+.red-toast { // Gebruiken voor negatieve notificaties.
+--background: red;
+color: white;
+}
