@@ -29,10 +29,12 @@
               </ion-select>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-button @click="voegLidToe(groep.groep_id, groep.selectedUser)">Voeg Toe</ion-button>
+              <ion-button id="voeg-gebruiker" @click="voegLidToe(groep.groep_id, groep.selectedUser)">Voeg Toe</ion-button>
+              <ion-toast trigger="voeg-gebruiker" cssClass="green-toast" message="Gebruiker toegevoegd aan groep." :duration="5000"></ion-toast>
             </ion-col>
             <ion-col size="auto" class="center-content">  
-              <ion-button color="danger" @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+              <ion-button id="verwijder-gebruiker" color="danger" @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+              <ion-toast trigger="verwijder-gebruiker" cssClass="red-toast" message="Gebruiker verwijdert van groep." :duration="5000"></ion-toast>
             </ion-col>
             <ion-col size="auto" class="center-content">
               <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Bekijk Taken</ion-button>
@@ -48,7 +50,7 @@
 <script setup>
 import { ref, inject, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop, IonToast } from '@ionic/vue';
 
 const router = useRouter();
 
@@ -146,4 +148,5 @@ const voegLidToe = (groupId, selectedUser) => {
 
 <style scoped>
 @import '../css/GroepenOverzicht.scss';
+@import '../css/Toaster.scss';
 </style>
