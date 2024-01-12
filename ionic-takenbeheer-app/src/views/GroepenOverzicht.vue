@@ -108,7 +108,7 @@ const getGroepen = () => {
     }
     groepen.value = response.data.data; // Verwerk de response data
 
-    // Voeg deze regel toe
+    // Log
     console.log('Groepen succesvol geladen');
   })
   .catch(error => {

@@ -3,12 +3,12 @@
     <ion-header>
       <ion-toolbar>
         <div class="toolbar-content">
-        <ion-title>Taken</ion-title>
-          <div class="user-info-container">
-            <img v-if="profileImage" :src="profileImage" alt="Profiel Foto" class="user-profile-image" />
-            <img v-else src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Standaard Profiel" class="user-profile-image" />
-            <span class="user-username">{{ username }}</span>
-          </div>
+          <ion-title>Taken</ion-title>
+            <div class="user-info-container">
+              <img v-if="profileImage" :src="profileImage" alt="Profiel Foto" class="user-profile-image" />
+              <img v-else src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Standaard Profiel" class="user-profile-image" />
+              <span class="user-username">{{ username }}</span>
+            </div>
         </div>
       </ion-toolbar>
     </ion-header>
@@ -19,31 +19,39 @@
     </ion-item>
 
     <ion-item>
-        <ion-button id="create-task" expand="block" color="success" @click="() => { createTask(); }">Maak Taak Aan</ion-button>
-        <ion-toast trigger="create-task" cssClass="green-toast" message="Taak aangemaakt!" :duration="5000"></ion-toast>
+      <ion-button id="create-task" expand="block" color="success" @click="createTask">Maak Taak Aan</ion-button>
+      <ion-toast trigger="create-task" cssClass="green-toast" message="Taak aangemaakt!" :duration="5000"></ion-toast>
     </ion-item>
 
-      <ion-content :fullscreen="true">
-        <ion-header collapse="condense">
-          <ion-toolbar>
-            <ion-title size="large">Taken Overzicht</ion-title>
-          </ion-toolbar>
-          </ion-header>
+    <ion-content :fullscreen="true">
+      <ion-header collapse="condense">
+        <ion-toolbar>
+          <ion-title size="large">Taken Overzicht</ion-title>
+        </ion-toolbar>
+      </ion-header>
 
-            <ion-list>
-              <ion-label class="labels">Taken</ion-label>
-            </ion-list>
-            <ion-item v-for="taak in taken" :key="taak.taskname">
-          <ion-row class="align-items-stretch">
-            <ion-col size="auto" class="center-content">
-              <ion-label>{{ taak.taskname }} - {{ taak.datetime }} - {{ taak.status }} </ion-label>
-            </ion-col>
+      <ion-list-header>
+        <ion-label class="labels">
+          <ion-row>
+            <ion-col size="6">Naam</ion-col>
+            <ion-col size="3">Datum</ion-col>
+            <ion-col size="3">Status</ion-col>
+          </ion-row>
+        </ion-label>
+      </ion-list-header>
+
+      <ion-list>
+        <ion-item v-for="taak in taken" :key="taak.id">
+          <ion-row>
+            <ion-col size="6" class="taskname">{{ taak.taskname }}</ion-col>
+            <ion-col size="3" class="datetime">{{ taak.datetime }}</ion-col>
+            <ion-col size="3" class="status">{{ taak.status }}</ion-col>
           </ion-row>
         </ion-item>
+      </ion-list>
     </ion-content>
   </ion-page>
-
-  </template>
+</template>
   
 <script setup>
 import { ref, inject, onMounted, watchEffect } from 'vue';
@@ -62,6 +70,7 @@ const profileImage = ref(null);
 // Voor taken
 const taakNaam = ref("");
 
+// Voor task maken
 const createTask = () => {
 const currentDate = new Date().toISOString();
 

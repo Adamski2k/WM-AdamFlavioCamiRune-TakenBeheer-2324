@@ -1,4 +1,17 @@
 ion-datetime {
     --width: 250px;
     --height: 300px; 
-  } 
+  }
+
+.taskname {
+  font-weight: bold;
+}
+
+.datetime {
+  font-style: italic;
+}
+
+.status {
+  text-transform: uppercase;
+  color: #007bff;
+}
