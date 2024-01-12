@@ -187,5 +187,5 @@ onMounted(fetchUsers);
 <style scoped>
 @import '../css/GroepenOverzicht.scss';
 @import '../css/Toaster.scss';
-@import '../css/ProfielfotoNaam.scss'
+@import '../css/ProfielfotoNaam.scss';
 </style>
