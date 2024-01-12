@@ -33,7 +33,7 @@
               <ion-toast trigger="voeg-gebruiker" cssClass="green-toast" message="Gebruiker toegevoegd aan groep." :duration="5000"></ion-toast>
             </ion-col>
             <ion-col size="auto" class="center-content">  
-              <ion-button id="verwijder-gebruiker" color="danger" @click="verwijderGebruikerUitGroep(groep)">Verwijder Gebruiker</ion-button>
+              <ion-button id="verwijder-gebruiker" color="danger" @click="verwijderLid(groep.groep_id, groep.selectedUser)">Verwijder Gebruiker</ion-button>
               <ion-toast trigger="verwijder-gebruiker" cssClass="red-toast" message="Gebruiker verwijdert van groep." :duration="5000"></ion-toast>
             </ion-col>
             <ion-col size="auto" class="center-content">
@@ -81,21 +81,6 @@ const fetchGroupId = (groupId) => {
    router.push('/tabs/taken'); // Navigeert op het drukken van de knop naar de taken pagina.
 };
 
-const verwijderGebruikerUitGroep = (groep) => {
-  // Log de waarden voor debugging doeleinden
-  console.log('Verwijderen:', groep.selectedUser, 'uit groep:', groep.name);
-
-  const gebruikersnaam = groep.selectedUser;
-  const groepsnaam = groep.name;
-
-  axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', { gebruikersnaam, groepsnaam })
-  .then(response => {
-    getGroepen();
-  })
-  .catch(error => {
-  });
-};
-
 // Functie om groepen op te halen van de ingelogde gebruiker
 const getGroepen = () => {
   const username = localStorage.getItem('username'); // Haal de gebruikersnaam op uit localStorage
@@ -132,8 +117,9 @@ const voegLidToe = (groupId, selectedUser) => {
   console.log('Selected User:', selectedUser, 'Group ID:', groupId);
 
   const postData = new FormData();
-      postData.append('User', selectedUser);
-      postData.append('Group', groupId);
+      postData.append('username', selectedUser);
+      postData.append('groep_id', groupId);
+      console.log('Sending:', { groupId, selectedUser });
 
       axios.post('https://flaviomattioli.be/GroepWerk/addUserToGroep.php', postData)
         .then((response) => {
@@ -142,6 +128,23 @@ const voegLidToe = (groupId, selectedUser) => {
         .catch((error) => {
           console.error('Error adding user to group:', error);
         });
+}
+
+const verwijderLid = (groupId, selectedUser) => {
+  console.log('Selected User to Delete:', selectedUser, 'Group ID:', groupId);
+
+  const postData = new FormData();
+  postData.append('username', selectedUser);
+  postData.append('groep_id', groupId);
+  console.log('Sending for Deletion:', { groupId, selectedUser });
+
+  axios.post('https://flaviomattioli.be/GroepWerk/verwijderGebruikerUitGroep.php', postData)
+    .then((response) => {
+      console.log('User deleted from group:', response.data);
+    })
+    .catch((error) => {
+      console.error('Error deleting user from group:', error);
+    });
 }
 
 </script>

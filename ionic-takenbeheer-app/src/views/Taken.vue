@@ -5,6 +5,13 @@
           <ion-title>Taken</ion-title>
         </ion-toolbar>
       </ion-header>
+      <ion-item>
+          <ion-label position="floating">Taak Naam</ion-label>
+          <ion-input :value="taakNaam" @input="taakNaam = $event.target.value"></ion-input>
+          <ion-button id="create-group" expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Maak Taak Aan</ion-button>
+          <ion-toast trigger="create-group" cssClass="green-toast" message="Groep aangemaakt!" :duration="5000"></ion-toast>
+      </ion-item>
+
       <ion-content :fullscreen="true">
         <ion-header collapse="condense">
           <ion-toolbar>
@@ -32,6 +39,12 @@ import { ref, inject, onMounted, watchEffect } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
 
 const axios = inject('axios'); // inject axios
+
+const newTask = ref({
+  taskname: '',
+  datetime: '',
+  status_id: ''
+});
 
   const taken = ref([]);
 
