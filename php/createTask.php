@@ -9,7 +9,7 @@ require 'apicon/dbcon.php';
 require 'apicon/base.php';
 
 
-if(!$stmt = $conn->prepare("INSERT into TKgroep (groep_id,taskname) values (?,?)")){
+if(!$stmt = $conn->prepare("INSERT into TKtask (groep_id,taskname) values (?,?)")){
     die('{"error":"Prepared Statement failed on prepare","errNo":"' . json_encode($conn -> errno) .'","mysqlError":"' . json_encode($conn -> error) .'","status":"fail"}');
 }
 
