@@ -47,7 +47,7 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { useRouter, onBeforeRouteUpdate } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop, IonToast } from '@ionic/vue';
 
 // Extra
@@ -56,7 +56,6 @@ const axios = inject('axios'); // inject axios
 
 // Voor groepen
 const groepen = ref([]);
-const groupids = ref([]);
 
 // Voor lijst van gebruikers te storen
 const users = ref([]);
@@ -77,6 +76,7 @@ const fetchUsers = () => {
     });
 };
 
+// Fetch de id van de groepen
 const fetchGroupId = (groupId) => {
    console.log('Group ID:', groupId)
    localStorage.setItem('groupId', groupId); // Save groupId naar local storage
@@ -116,6 +116,7 @@ const getGroepen = () => {
   });
 };
 
+// Functie om lid toe te voegen
 const voegLidToe = (groupId, selectedUser) => {
   console.log('Selected User:', selectedUser, 'Group ID:', groupId);
 
@@ -133,6 +134,7 @@ const voegLidToe = (groupId, selectedUser) => {
         });
 }
 
+// Functie om lid te verwijderen
 const verwijderLid = (groupId, selectedUser) => {
   console.log('Selected User to Delete:', selectedUser, 'Group ID:', groupId);
 
@@ -150,7 +152,7 @@ const verwijderLid = (groupId, selectedUser) => {
     });
 }
 
-// functie voor profielfoto op te halen
+// Functie voor profielfoto op te halen
 const fetchProfileImage = (username) => {
   fetch(`https://flaviomattioli.be/GroepWerk/getpfp.php?username=${username}`)
     .then(response => response.json())
