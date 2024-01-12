@@ -3,7 +3,7 @@
     <ion-header>
       <ion-toolbar>
         <div class="toolbar-content">
-          <ion-title>Groepen Overzicht</ion-title>
+          <ion-title>Maak Groep aan</ion-title>
           <div class="user-info-container">
             <img v-if="profileImage" :src="profileImage" alt="Profiel Foto" class="user-profile-image" />
             <img v-else src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Standaard Profiel" class="user-profile-image" />

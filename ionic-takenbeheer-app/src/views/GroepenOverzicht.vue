@@ -14,9 +14,6 @@
     </ion-header>
 
     <ion-content :fullscreen="true">
-      <!-- Knop voor het ophalen van groepen -->
-      <ion-button class="buttons" @click="getGroepen">Ophalen gegevens groepen</ion-button>
-
       <!-- Lijst van groepen -->
       <ion-list>
         <ion-label class="labels">Groepen</ion-label>
@@ -50,7 +47,7 @@
 
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, onBeforeRouteUpdate } from 'vue-router';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop, IonToast } from '@ionic/vue';
 
 // Extra
@@ -110,8 +107,13 @@ const getGroepen = () => {
       return;
     }
     groepen.value = response.data.data; // Verwerk de response data
+
+    // Voeg deze regel toe
+    console.log('Groepen succesvol geladen');
   })
-  .catch(error => console.error('Fout bij het ophalen van groepen:', error));
+  .catch(error => {
+    console.error('Fout bij het ophalen van groepen:', error);
+  });
 };
 
 const voegLidToe = (groupId, selectedUser) => {
@@ -148,7 +150,6 @@ const verwijderLid = (groupId, selectedUser) => {
     });
 }
 
-
 // functie voor profielfoto op te halen
 const fetchProfileImage = (username) => {
   fetch(`https://flaviomattioli.be/GroepWerk/getpfp.php?username=${username}`)
@@ -181,6 +182,15 @@ onMounted(() => {
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
 onMounted(fetchUsers);
+
+// Code voor GroepenOverzicht refresh elke keer als naar dit tablad wordt geswitched
+router.beforeEach((to, from, next) => {
+  if (to.path === '/tabs/groepenoverzicht') {
+    console.log('Navigeren naar Groepen Overzicht, groepen worden opgehaald.');
+    getGroepen();
+  }
+  next();
+});
 
 </script>
 
