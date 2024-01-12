@@ -18,26 +18,3 @@
   width: 100%;
   min-width: 100px; 
 }
-
-.toolbar-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.user-info-container {
-  display: flex;
-  align-items: center;
-}
-
-.user-profile-image {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  margin-left: 10px;
-}
-
-.user-username {
-  margin: 25px;
-}

@@ -1,10 +1,17 @@
 <template>
-    <ion-page>
-      <ion-header>
-        <ion-toolbar>
-          <ion-title>Taken</ion-title>
-        </ion-toolbar>
-      </ion-header>
+  <ion-page>
+    <ion-header>
+      <ion-toolbar>
+        <div class="toolbar-content">
+        <ion-title>Taken</ion-title>
+          <div class="user-info-container">
+            <img v-if="profileImage" :src="profileImage" alt="Profiel Foto" class="user-profile-image" />
+            <img v-else src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Standaard Profiel" class="user-profile-image" />
+            <span class="user-username">{{ username }}</span>
+          </div>
+        </div>
+      </ion-toolbar>
+    </ion-header>
       <ion-item>
           <ion-label position="floating">Taak Naam</ion-label>
           <ion-input :value="taakNaam" @input="taakNaam = $event.target.value"></ion-input>
@@ -38,7 +45,12 @@
 import { ref, inject, onMounted, watchEffect } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton } from '@ionic/vue';
 
-const axios = inject('axios'); // inject axios
+// inject axios
+const axios = inject('axios');
+
+// Voor profile pic
+const username = ref("");
+const profileImage = ref(null);
 
 const newTask = ref({
   taskname: '',
@@ -73,6 +85,35 @@ const newTask = ref({
   .catch(error => console.error('Fout bij het ophalen van taken:', error));
 };
 
+// functie voor profielfoto op te halen
+const fetchProfileImage = (username) => {
+  fetch(`https://flaviomattioli.be/GroepWerk/getpfp.php?username=${username}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success') {
+        profileImage.value = data.image;
+      } else {
+        profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+      }
+    })
+    .catch(error => {
+      console.error('Fout bij het ophalen van de profielfoto:', error);
+      profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+    });
+};
+
+// Bij inladen pagina
+onMounted(() => {
+  const storedUsername = localStorage.getItem("username");
+
+  if (storedUsername) {
+    username.value = storedUsername;
+    fetchProfileImage(username.value);
+  } else {
+    console.error("Username not found in localStorage");
+  }
+});
+
 onMounted(getTasks);
 
 watchEffect(() => {
@@ -80,4 +121,8 @@ watchEffect(() => {
   getTasks();
 });
   </script>
-  
+
+
+<style scoped>
+@import '../css/ProfielfotoNaam.scss'
+</style>
