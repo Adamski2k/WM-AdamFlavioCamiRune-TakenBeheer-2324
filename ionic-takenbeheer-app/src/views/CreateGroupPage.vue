@@ -20,7 +20,7 @@
 
 <script setup>
 import { ref, inject } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonToast } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, IonToast } from '@ionic/vue';
 import { Haptics, ImpactStyle } from '@capacitor/haptics'; 
 
 const axios = inject('axios') // inject axios

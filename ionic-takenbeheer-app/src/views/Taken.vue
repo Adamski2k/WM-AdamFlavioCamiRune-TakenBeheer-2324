@@ -36,7 +36,7 @@
   
 <script setup>
 import { ref, inject, onMounted, watchEffect } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton } from '@ionic/vue';
 
 const axios = inject('axios'); // inject axios
 

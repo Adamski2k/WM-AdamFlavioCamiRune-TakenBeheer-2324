@@ -1,11 +1,5 @@
 <template>
   <ion-page>
-    <ion-header>
-      <ion-toolbar>
-        <ion-title></ion-title>
-      </ion-toolbar>
-    </ion-header>
-
     <ion-content class="ion-padding">
       <ion-grid>
         <ion-row class="ion-justify-content-center">
@@ -15,6 +9,7 @@
               <img src="https://flaviomattioli.be/GroepWerk/foto/logoSpin.gif" class="logo-spin" />
             </div>
             <ion-text class="ion-text-center welcome-text-container">
+              <img src="https://flaviomattioli.be/GroepWerk/foto/Takenbeheer.png" class="img-margin"/>
               <ion-label class="welcome-title">
                 Welcome Back!
               </ion-label>
