@@ -12,12 +12,16 @@
         </div>
       </ion-toolbar>
     </ion-header>
-      <ion-item>
-          <ion-label position="floating">Taak Naam</ion-label>
-          <ion-input :value="taakNaam" @input="taakNaam = $event.target.value"></ion-input>
-          <ion-button id="create-group" expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Maak Taak Aan</ion-button>
-          <ion-toast trigger="create-group" cssClass="green-toast" message="Groep aangemaakt!" :duration="5000"></ion-toast>
-      </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Taak Naam</ion-label>
+      <ion-input :value="taakNaam" @input="taakNaam = $event.target.value"></ion-input>
+    </ion-item>
+
+    <ion-item>
+        <ion-button id="create-task" expand="block" color="success" @click="() => { createTask(); }">Maak Taak Aan</ion-button>
+        <ion-toast trigger="create-task" cssClass="green-toast" message="Taak aangemaakt!" :duration="5000"></ion-toast>
+    </ion-item>
 
       <ion-content :fullscreen="true">
         <ion-header collapse="condense">
@@ -53,10 +57,32 @@ const username = ref("");
 const profileImage = ref(null);
 
 const newTask = ref({
-  taskname: '',
-  datetime: '',
-  status_id: ''
+  taakNaam: '',
 });
+
+const createTask = () => {
+  const currentDate = new Date().toISOString();
+
+  axios
+    .post('https://flaviomattioli.be/GroepWerk/createTask.php',  {
+        taakNaam: taakNaam.value, 
+        status_id: 0,
+        datum: currentDate
+      })
+    .then(response => {
+      // controleer de response
+      console.log(response);
+      if(response.status !== 200) {
+        console.log(response.status);
+      } else {
+        // maak de velden leeg
+        taakNaam.value = '';
+      }
+    })
+    .catch(error => {
+      console.error('Error creating task:', error);
+    });
+}
 
   const taken = ref([]);
 
@@ -124,5 +150,7 @@ watchEffect(() => {
 
 
 <style scoped>
-@import '../css/ProfielfotoNaam.scss'
+@import '../css/ProfielfotoNaam.scss';
+@import '../css/Toaster.scss';
+@import '../css/Taken.scss';
 </style>
