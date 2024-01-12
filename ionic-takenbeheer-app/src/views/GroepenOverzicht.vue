@@ -2,16 +2,18 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Groepen Overzicht</ion-title>
+        <div class="toolbar-content">
+          <ion-title>Groepen Overzicht</ion-title>
+          <div class="user-info-container">
+            <img v-if="profileImage" :src="profileImage" alt="Profiel Foto" class="user-profile-image" />
+            <img v-else src="https://flaviomattioli.be/GroepWerk/defaultpfp.png" alt="Standaard Profiel" class="user-profile-image" />
+            <span class="user-username">{{ username }}</span>
+          </div>
+        </div>
       </ion-toolbar>
     </ion-header>
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Groepen Overzicht</ion-title>
-        </ion-toolbar>
-      </ion-header>
 
+    <ion-content :fullscreen="true">
       <!-- Knop voor het ophalen van groepen -->
       <ion-button class="buttons" @click="getGroepen">Ophalen gegevens groepen</ion-button>
 
@@ -46,22 +48,25 @@
   </ion-page>
 </template>
 
-
 <script setup>
 import { ref, inject, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop, IonToast } from '@ionic/vue';
 
+// Extra
 const router = useRouter();
+const axios = inject('axios'); // inject axios
 
+// Voor groepen
 const groepen = ref([]);
-
 const groupids = ref([]);
 
-// Ref for storing the list of users
+// Voor lijst van gebruikers te storen
 const users = ref([]);
 
-const axios = inject('axios'); // inject axios
+// Voor profile pic
+const username = ref("");
+const profileImage = ref(null);
 
 const fetchUsers = () => {
   axios.get('https://flaviomattioli.be/GroepWerk/getUsers.php')
@@ -109,10 +114,6 @@ const getGroepen = () => {
   .catch(error => console.error('Fout bij het ophalen van groepen:', error));
 };
 
-// Roep getGroepen aan bij het laden van de component
-onMounted(getGroepen);
-onMounted(fetchUsers);
-
 const voegLidToe = (groupId, selectedUser) => {
   console.log('Selected User:', selectedUser, 'Group ID:', groupId);
 
@@ -146,6 +147,40 @@ const verwijderLid = (groupId, selectedUser) => {
       console.error('Error deleting user from group:', error);
     });
 }
+
+
+// functie voor profielfoto op te halen
+const fetchProfileImage = (username) => {
+  fetch(`https://flaviomattioli.be/GroepWerk/getpfp.php?username=${username}`)
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success') {
+        profileImage.value = data.image;
+      } else {
+        profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+      }
+    })
+    .catch(error => {
+      console.error('Fout bij het ophalen van de profielfoto:', error);
+      profileImage.value = 'https://flaviomattioli.be/GroepWerk/defaultpfp.png';
+    });
+};
+
+// Inladen bij paginaklik
+onMounted(() => {
+  const storedUsername = localStorage.getItem("username");
+
+  if (storedUsername) {
+    username.value = storedUsername;
+    fetchProfileImage(username.value);
+  } else {
+    console.error("Username not found in localStorage");
+  }
+});
+
+// Roep getGroepen aan bij het laden van de component
+onMounted(getGroepen);
+onMounted(fetchUsers);
 
 </script>
 
