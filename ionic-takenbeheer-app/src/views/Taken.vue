@@ -36,7 +36,7 @@
             <ion-item v-for="taak in taken" :key="taak.taskname">
           <ion-row class="align-items-stretch">
             <ion-col size="auto" class="center-content">
-              <ion-label>{{ taak.taskname }} - {{ taak.datetime }} - {{ taak.status_id }} </ion-label>
+              <ion-label>{{ taak.taskname }} - {{ taak.datetime }} - {{ taak.status }} </ion-label>
             </ion-col>
           </ion-row>
         </ion-item>
@@ -52,22 +52,23 @@ import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel
 // inject axios
 const axios = inject('axios');
 
+//Local Storage
+const groepid = localStorage.getItem('groupId');
+
 // Voor profile pic
 const username = ref("");
 const profileImage = ref(null);
 
-const newTask = ref({
-  taakNaam: '',
-});
+// Voor taken
+const taakNaam = ref("");
 
 const createTask = () => {
-  const currentDate = new Date().toISOString();
+const currentDate = new Date().toISOString();
 
   axios
     .post('https://flaviomattioli.be/GroepWerk/createTask.php',  {
-        taakNaam: taakNaam.value, 
-        status_id: 0,
-        datum: currentDate
+        groep_id: groepid,
+        taskname: taakNaam.value
       })
     .then(response => {
       // controleer de response
@@ -87,7 +88,6 @@ const createTask = () => {
   const taken = ref([]);
 
   const getTasks = () => {
-  const groepid = localStorage.getItem('groupId');
   console.log(groepid)
   axios.post('https://flaviomattioli.be/GroepWerk/getTask.php', {
     groep_id: groepid
