@@ -13,14 +13,14 @@
           <ion-label>Groepen Overzicht</ion-label>
         </ion-tab-button>
 
-        <ion-tab-button tab="userinfo" href="/tabs/userinfo">
-          <ion-icon aria-hidden="true" :icon="peopleCircleOutline" />
-          <ion-label>User Info</ion-label>
-        </ion-tab-button>
-
         <ion-tab-button tab="taken" href="/tabs/taken">
           <ion-icon aria-hidden="true" :icon="clipboardOutline" />
           <ion-label>Taken</ion-label>
+        </ion-tab-button>
+
+        <ion-tab-button tab="userinfo" href="/tabs/userinfo">
+          <ion-icon aria-hidden="true" :icon="peopleCircleOutline" />
+          <ion-label>User Info</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
     </ion-tabs>
