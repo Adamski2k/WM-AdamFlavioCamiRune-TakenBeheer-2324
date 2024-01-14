@@ -19,8 +19,7 @@
     </ion-item>
 
     <ion-item>
-      <ion-button id="create-task" expand="block" color="success" @click="createTask">Maak Taak Aan</ion-button>
-      <ion-toast trigger="create-task" cssClass="green-toast" message="Taak aangemaakt!" :duration="5000"></ion-toast>
+      <ion-button expand="block" color="success" @click="createTask">Maak Taak Aan</ion-button>
     </ion-item>
 
     <ion-content :fullscreen="true">
@@ -62,7 +61,7 @@
   
 <script setup>
 import { ref, inject, onMounted, watchEffect } from 'vue';
-import { onIonViewWillEnter, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption } from '@ionic/vue';
+import { onIonViewWillEnter, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption, toastController } from '@ionic/vue';
 
 // inject axios
 const axios = inject('axios');
@@ -78,10 +77,37 @@ const profileImage = ref(null);
 const taakNaam = ref("");
 const taken = ref([]);
 
+// Toaster
+const showToast = (message) => {
+  toastController.create({
+    message: message,
+    duration: 2000,
+    color: 'success'
+  }).then(toast => {
+    toast.present();
+  });
+};
+
+const showErrorToast = (message) => {
+  toastController.create({
+    message: message,
+    duration: 2000,
+    color: 'danger'
+  }).then(toast => {
+    toast.present();
+  });
+};
+
+
 // Voor task maken
 const createTask = () => {
 const currentDate = new Date().toISOString();
 
+      if (!taakNaam.value.trim()) {
+                console.error('Error: Task name cannot be empty.');
+                showErrorToast('Veld kan niet leeg zijn.')
+                return;
+            }
   axios
     .post('https://flaviomattioli.be/GroepWerk/createTask.php',  {
         groep_id: groepid,
@@ -95,6 +121,7 @@ const currentDate = new Date().toISOString();
       } else {
         // maak de velden leeg
         taakNaam.value = '';
+        showToast("Taak aangemaakt.");
         getTasks();
       }
     })
