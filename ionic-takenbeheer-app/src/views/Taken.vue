@@ -33,9 +33,9 @@
       <ion-list-header>
         <ion-label class="labels">
           <ion-row>
-            <ion-col size="6">Naam</ion-col>
-            <ion-col size="3">Datum</ion-col>
-            <ion-col size="3">Status</ion-col>
+            <ion-col size="4">Naam</ion-col>
+            <ion-col size="4">Datum</ion-col>
+            <ion-col size="4">Status</ion-col>
           </ion-row>
         </ion-label>
       </ion-list-header>
@@ -43,9 +43,16 @@
       <ion-list>
         <ion-item v-for="taak in taken" :key="taak.id">
           <ion-row>
-            <ion-col size="6" class="taskname">{{ taak.taskname }}</ion-col>
-            <ion-col size="3" class="datetime">{{ taak.datetime }}</ion-col>
-            <ion-col size="3" class="status">{{ taak.status }}</ion-col>
+            <ion-col size="4" class="taskname">{{ taak.taskname }}</ion-col>
+            <ion-col size="4" class="datetime">{{ taak.datetime }}</ion-col>
+            <ion-col size="4" class="status">{{ taak.status }}</ion-col>
+            <ion-col size="4">
+              <ion-select :value="taak.status_id" placeholder="Wijzig Status" @ionChange="updateStatus(taak.task_id, $event.detail.value)">
+                <ion-select-option value="1">Not done</ion-select-option>
+                <ion-select-option value="2">Doing</ion-select-option>
+                <ion-select-option value="3">Done</ion-select-option>
+              </ion-select>
+          </ion-col>
           </ion-row>
         </ion-item>
       </ion-list>
@@ -55,7 +62,7 @@
   
 <script setup>
 import { ref, inject, onMounted, watchEffect } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption } from '@ionic/vue';
 
 // inject axios
 const axios = inject('axios');
@@ -87,12 +94,32 @@ const currentDate = new Date().toISOString();
       } else {
         // maak de velden leeg
         taakNaam.value = '';
+        getTasks();
       }
     })
     .catch(error => {
       console.error('Error creating task:', error);
     });
 }
+
+const updateStatus = (taskId, newStatusId) => {
+  console.log('updateStatus called with', taskId, newStatusId);
+  axios.post('https://flaviomattioli.be/GroepWerk/updateTaskStatus.php', {
+      task_id: taskId,
+      status_id: newStatusId
+    })
+    .then(response => {
+      console.log(response);
+      if(response.status !== 200) {
+        console.error('Failed to update task status:', response.status);
+      } else {
+        getTasks();
+      }
+    })
+    .catch(error => {
+      console.error('Error updating task status:', error);
+    });
+};
 
   const taken = ref([]);
 
