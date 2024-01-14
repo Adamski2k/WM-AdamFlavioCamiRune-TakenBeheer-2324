@@ -36,7 +36,7 @@
               <ion-toast trigger="verwijder-gebruiker" cssClass="red-toast" message="Gebruiker verwijdert van groep." :duration="5000"></ion-toast>
             </ion-col>
             <ion-col size="auto" class="center-content">
-              <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Bekijk Taken</ion-button>
+              <ion-button color="success" @click="fetchGroupId(groep.groep_id)">Bekijk Taken Van Deze Groep</ion-button>
             </ion-col>
           </ion-row>
         </ion-item>
@@ -48,7 +48,7 @@
 <script setup>
 import { ref, inject, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, IonBackdrop, IonToast } from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonButton, IonRow, IonCol, IonSelect, IonSelectOption, onIonViewWillEnter, IonToast } from '@ionic/vue';
 
 // Extra
 const router = useRouter();
@@ -169,6 +169,19 @@ const fetchProfileImage = (username) => {
     });
 };
 
+onIonViewWillEnter(() => {
+  fetchUsers();
+  const storedUsername = localStorage.getItem("username");
+
+  if (storedUsername) {
+    username.value = storedUsername;
+    fetchProfileImage(username.value);
+  } else {
+    console.error("Username not found in localStorage");
+  }
+  getGroepen();
+});
+/*
 // Inladen bij paginaklik
 onMounted(() => {
   const storedUsername = localStorage.getItem("username");
@@ -184,7 +197,7 @@ onMounted(() => {
 // Roep getGroepen aan bij het laden van de component
 onMounted(getGroepen);
 onMounted(fetchUsers);
-
+*/
 // Code voor GroepenOverzicht refresh elke keer als naar dit tablad wordt geswitched
 router.beforeEach((to, from, next) => {
   if (to.path === '/tabs/groepenoverzicht') {

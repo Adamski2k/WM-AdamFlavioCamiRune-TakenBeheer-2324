@@ -26,8 +26,8 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, IonToast} from '@ionic/vue';
+import { ref, inject } from 'vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, IonToast, onIonViewWillEnter} from '@ionic/vue';
 import { Haptics, ImpactStyle } from '@capacitor/haptics'; 
 
 // Inject Axios
@@ -76,6 +76,17 @@ const createGroup = () => {
     }) ;
 }
 
+onIonViewWillEnter(() => {
+  const storedUsername = localStorage.getItem("username");
+
+  if (storedUsername) {
+    username.value = storedUsername;
+    fetchProfileImage(username.value);
+  } else {
+    console.error("Username not found in localStorage");
+  }
+});
+/*
 onMounted(() => {
   const storedUsername = localStorage.getItem("username");
 
@@ -86,7 +97,7 @@ onMounted(() => {
     console.error("Username not found in localStorage");
   }
 });
-
+*/
 const logGroup = () =>{
   const username = localStorage.getItem('username');
   console.log(`group name: ${groupName.value} username: ${username}`);

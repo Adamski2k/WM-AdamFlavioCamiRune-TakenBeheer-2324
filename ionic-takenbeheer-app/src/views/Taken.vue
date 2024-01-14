@@ -163,6 +163,23 @@ const fetchProfileImage = (username) => {
     });
 };
 
+
+
+//onMounted(getTasks);
+onIonViewWillEnter(() => {
+  console.log("will enter");
+  const storedUsername = localStorage.getItem("username");
+  if (storedUsername) {
+    username.value = storedUsername;
+    fetchProfileImage(username.value);
+  } else {
+    console.error("Username not found in localStorage");
+  }
+  taken.value = null
+  groepid =localStorage.getItem('groupId');
+  getTasks();
+});
+/*
 // Bij inladen pagina
 onMounted(() => {
   const storedUsername = localStorage.getItem("username");
@@ -174,15 +191,6 @@ onMounted(() => {
     console.error("Username not found in localStorage");
   }
 });
-
-//onMounted(getTasks);
-onIonViewWillEnter(() => {
-  console.log("will enter");
-  taken.value = null
-  groepid =localStorage.getItem('groupId');
-  getTasks();
-});
-/*
 watchEffect(() => {
   console.log("watch")
   localStorage.getItem('groupId');
