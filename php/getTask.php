@@ -10,7 +10,7 @@ require 'apicon/base.php';
 
 $groep_id = isset($postvars['groep_id']) ? intval($postvars['groep_id']) : 0;
 
-if ($stmt = $conn->prepare("SELECT * FROM TKtask T JOIN TKstatus S ON T.status_id=S.status_id  WHERE T.groep_id = ?")) {
+if ($stmt = $conn->prepare("SELECT T.task_id, T.taskname, T.datetime, S.status_id, S.status FROM TKtask T JOIN TKstatus S ON T.status_id=S.status_id  WHERE T.groep_id = ?")) {
     $stmt->bind_param("i", $groep_id);
 
     if ($stmt->execute()) {
