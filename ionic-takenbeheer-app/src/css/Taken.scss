@@ -1,0 +1,35 @@
+ion-datetime {
+    --width: 250px;
+    --height: 300px; 
+  }
+
+.taskname {
+  font-weight: bold;
+}
+
+.datetime {
+  font-style: italic;
+}
+
+.status {
+  text-transform: uppercase;
+  color: #007bff;
+}
+
+ion-item {
+  border-bottom: 1px solid #cccccc;
+}
+
+// Datum in het midden
+.datetime {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// status uiterst rechts
+.status {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
