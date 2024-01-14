@@ -13,11 +13,8 @@
 
       <IonTitle size="large">{{ username }}</IonTitle>
 
-      <!-- Input voor het uploaden van profielfoto -->
-      <IonButton @click="openFilePicker">Kies foto</IonButton>
-
-      <!-- Button for capturing photo using camera -->
-      <IonButton @click="openCamera">Maak foto</IonButton>
+      <!-- Nieuwe foto maken of kiezen -->
+      <IonButton @click="openCamera">Nieuwe foto</IonButton>
     </IonContent>
   </IonPage>
 </template>
@@ -40,18 +37,6 @@ onMounted(() => {
     console.error("Username not found in localStorage");
   }
 });
-
-const openFilePicker = () => {
-  const input = document.createElement('input');
-  input.type = 'file';
-  input.accept = 'image/*';
-  input.addEventListener('change', (event) => {
-    const file = event.target.files[0];
-    processImage(file);
-  });
-  input.click();
-};
-
 const openCamera = async () => {
   try {
     const image = await Camera.getPhoto({
@@ -66,40 +51,6 @@ const openCamera = async () => {
     uploadImageToServer(profileImage.value);
   } catch (error) {
     console.error('Error capturing photo from camera:', error);
-  }
-};
-
-const processImage = (file) => {
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = function () {
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-
-        canvas.width = 250;
-        canvas.height = 250;
-
-        const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-
-        const newWidth = img.width * scale;
-        const newHeight = img.height * scale;
-
-        const x = (canvas.width - newWidth) / 2;
-        const y = (canvas.height - newHeight) / 2;
-
-        ctx.drawImage(img, x, y, newWidth, newHeight);
-
-        profileImage.value = canvas.toDataURL('image/jpeg');
-
-        console.log("start upload");
-
-        uploadImageToServer(profileImage.value);
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
   }
 };
 
