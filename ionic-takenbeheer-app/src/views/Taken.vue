@@ -60,8 +60,8 @@
 </template>
   
 <script setup>
-import { ref, inject, onMounted, watchEffect } from 'vue';
-import { onIonViewWillEnter, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption, toastController } from '@ionic/vue';
+import { ref, inject } from 'vue';
+import { onIonViewWillEnter, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonInput, IonListHeader, IonSelect, IonSelectOption, toastController } from '@ionic/vue';
 
 // inject axios
 const axios = inject('axios');
@@ -103,11 +103,11 @@ const showErrorToast = (message) => {
 const createTask = () => {
 const currentDate = new Date().toISOString();
 
-      if (!taakNaam.value.trim()) {
-                console.error('Error: Task name cannot be empty.');
-                showErrorToast('Veld kan niet leeg zijn.')
-                return;
-            }
+  if (!taakNaam.value.trim()) {
+    console.error('Error: Task name cannot be empty.');
+    showErrorToast('Veld kan niet leeg zijn.')
+    return;
+  }
   axios
     .post('https://flaviomattioli.be/GroepWerk/createTask.php',  {
         groep_id: groepid,

@@ -17,8 +17,7 @@
         <ion-item>
           <ion-label position="floating">Group Name</ion-label>
           <ion-input :value="groupName" @input="groupName = $event.target.value"></ion-input>
-          <ion-button id="create-group" expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Create</ion-button>
-          <ion-toast trigger="create-group" cssClass="green-toast" message="Groep aangemaakt!" :duration="5000"></ion-toast>
+          <ion-button expand="block" color="success" @click="() => { createGroup(); logGroup(); hapticsImpactLight() }">Create</ion-button>
       </ion-item>
       </div>
     </ion-content>
@@ -27,7 +26,7 @@
 
 <script setup>
 import { ref, inject } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, IonToast, onIonViewWillEnter} from '@ionic/vue';
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, onIonViewWillEnter, toastController} from '@ionic/vue';
 import { Haptics, ImpactStyle } from '@capacitor/haptics'; 
 
 // Inject Axios
@@ -39,6 +38,27 @@ const groupName = ref('');
 // Voor profile pic
 const username = ref("");
 const profileImage = ref(null);
+
+// Toaster
+const showToast = (message) => {
+  toastController.create({
+    message: message,
+    duration: 2000,
+    color: 'success'
+  }).then(toast => {
+    toast.present();
+  });
+};
+
+const showErrorToast = (message) => {
+  toastController.create({
+    message: message,
+    duration: 2000,
+    color: 'danger'
+  }).then(toast => {
+    toast.present();
+  });
+};
 
 // functie voor profielfoto op te halen
 const fetchProfileImage = (username) => {
@@ -58,6 +78,11 @@ const fetchProfileImage = (username) => {
 };
 
 const createGroup = () => {
+  if (!groupName.value.trim()) {
+    console.error('Error: Task name cannot be empty.');
+    showErrorToast('Veld kan niet leeg zijn.')
+    return;
+  }
   const username = localStorage.getItem('username');
   axios
     .post('https://flaviomattioli.be/GroepWerk/createGroep.php',  {
@@ -71,6 +96,7 @@ const createGroup = () => {
         console.log(response.status);
       } else {
         // maak de velden leeg
+        showToast("Groep aangemaakt.");
         groupName.value = '';
       }
     }) ;
