@@ -27,7 +27,7 @@
 <script setup>
 import { ref, inject } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent,IonButton, IonLabel, IonItem, IonInput, onIonViewWillEnter, toastController} from '@ionic/vue';
-import { Haptics, ImpactStyle } from '@capacitor/haptics'; 
+import { Haptics } from '@capacitor/haptics'; 
 
 // Inject Axios
 const axios = inject('axios') 
