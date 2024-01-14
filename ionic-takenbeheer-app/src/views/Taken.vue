@@ -62,13 +62,13 @@
   
 <script setup>
 import { ref, inject, onMounted, watchEffect } from 'vue';
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption } from '@ionic/vue';
+import { onIonViewWillEnter, IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonLabel, IonItem, IonCol, IonRow, IonButton, IonToast, IonInput, IonListHeader, IonSelect, IonSelectOption } from '@ionic/vue';
 
 // inject axios
 const axios = inject('axios');
 
 //Local Storage
-const groepid = localStorage.getItem('groupId');
+var groepid = localStorage.getItem('groupId');
 
 // Voor profile pic
 const username = ref("");
@@ -76,6 +76,7 @@ const profileImage = ref(null);
 
 // Voor taken
 const taakNaam = ref("");
+const taken = ref([]);
 
 // Voor task maken
 const createTask = () => {
@@ -121,9 +122,7 @@ const updateStatus = (taskId, newStatusId) => {
     });
 };
 
-  const taken = ref([]);
-
-  const getTasks = () => {
+const getTasks = () => {
   console.log(groepid)
   axios.post('https://flaviomattioli.be/GroepWerk/getTask.php', {
     groep_id: groepid
@@ -176,12 +175,19 @@ onMounted(() => {
   }
 });
 
-onMounted(getTasks);
-
-watchEffect(() => {
-  localStorage.getItem('groupId');
+//onMounted(getTasks);
+onIonViewWillEnter(() => {
+  console.log("will enter");
+  taken.value = null
+  groepid =localStorage.getItem('groupId');
   getTasks();
 });
+/*
+watchEffect(() => {
+  console.log("watch")
+  localStorage.getItem('groupId');
+  getTasks();
+});*/
   </script>
 
 
