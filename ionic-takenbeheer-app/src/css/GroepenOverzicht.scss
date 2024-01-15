@@ -1,20 +1,30 @@
 .center-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 .labels {
-  padding:15px;
-  font-weight:bold;
-  font-size:20px;
+padding:15px;
+font-weight:bold;
+font-size:20px;
 }
 
 .buttons {
-  padding:10px;
+padding:10px;
 }
 
 .dropdown {
-  width: 100%;
-  min-width: 100px; 
+width: 100%;
+min-width: 100px; 
+}
+
+.logo-name {
+width: 250px;
+padding: 10px;
+height: auto;
+}
+
+.logo-image {
+width: 100px;
 }
