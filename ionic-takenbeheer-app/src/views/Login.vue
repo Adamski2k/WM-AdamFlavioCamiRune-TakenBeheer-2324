@@ -18,12 +18,12 @@
               </ion-label>
             </ion-text>
             <ion-item>
-              <ion-icon name="person" slot="start"></ion-icon>
+              <ion-icon :icon="icons.person" slot="start"></ion-icon>
               <ion-label position="floating">Gebruikersnaam</ion-label>
               <ion-input type="text" v-model="username"></ion-input>
             </ion-item>
             <ion-item>
-              <ion-icon name="lock-closed" slot="start"></ion-icon>
+              <ion-icon :icon="icons.lockClosed" slot="start"></ion-icon>
               <ion-label position="floating">Wachtwoord</ion-label>
               <ion-input type="password" v-model="password"></ion-input>
             </ion-item>
@@ -49,7 +49,8 @@
 
 <script setup>
 import { ref, inject } from 'vue';
-import { IonPage, IonCol, IonRow, IonGrid, IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonLabel, IonInput, IonButton, IonText, IonIcon } from '@ionic/vue';
+import { IonPage, IonCol, IonRow, IonGrid, IonContent, IonItem, IonLabel, IonInput, IonButton, IonText, IonIcon } from '@ionic/vue';
+import * as icons from 'ionicons/icons';
 import { useRouter } from 'vue-router';
 
 const axios = inject('axios');
