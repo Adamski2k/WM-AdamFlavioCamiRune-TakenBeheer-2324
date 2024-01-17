@@ -35,6 +35,10 @@ const routes = [
         component: () => import('@/views/Taken.vue')
       },
       {
+        path: 'takenoverzicht',
+        component: () => import('@/views/TakenOverzicht.vue')
+      },
+      {
         path: 'userinfo',
         component: () => import('@/views/UserInfo.vue')
       }
