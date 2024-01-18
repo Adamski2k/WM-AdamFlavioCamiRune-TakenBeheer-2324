@@ -23,7 +23,6 @@
 import { ref, onMounted } from 'vue';
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/vue';
 import { Camera, CameraResultType } from '@capacitor/camera';
-import { Dialog } from '@capacitor/dialog'; // Import Dialog module
 
 const username = ref("");
 const profileImage = ref(null);
@@ -38,21 +37,8 @@ onMounted(() => {
     console.error("Username not found in localStorage");
   }
 });
-
 const openCamera = async () => {
   try {
-    // Show confirmation dialog before opening the camera
-    const confirmResult = await Dialog.confirm({
-      title: 'Foto veranderen?',
-      message: 'Wil je de foto veranderen?',
-      okButtonTitle: 'Ja',
-      cancelButtonTitle: 'Nee'     
-    });
-
-    if (!confirmResult.value) {
-      return; // User canceled the operation
-    }
-
     const image = await Camera.getPhoto({
       quality: 90,
       allowEditing: false,
