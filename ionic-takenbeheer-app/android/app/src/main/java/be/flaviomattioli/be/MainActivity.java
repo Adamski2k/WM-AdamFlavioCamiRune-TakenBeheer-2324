@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package be.flaviomattioli.be;
 
 import com.getcapacitor.BridgeActivity;
 

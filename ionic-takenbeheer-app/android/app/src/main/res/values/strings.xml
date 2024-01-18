@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ionic 7 test app</string>
-    <string name="title_activity_main">Ionic 7 test app</string>
-    <string name="package_name">io.ionic.starter</string>
-    <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="app_name">Takenbeheer</string>
+    <string name="title_activity_main">Takenbeheer</string>
+    <string name="package_name">be.flaviomattioli.be</string>
+    <string name="custom_url_scheme">be.flaviomattioli.be</string>
 </resources>
