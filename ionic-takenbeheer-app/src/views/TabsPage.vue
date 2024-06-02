@@ -18,9 +18,9 @@
           <ion-label>Taken</ion-label>
         </ion-tab-button>
 
-        <ion-tab-button tab="finishedtasks" href="/tabs/FinishedTasks">
+        <ion-tab-button tab="gemaaktetakenoverzicht" href="/tabs/GemaakteTakenOverzicht">
           <ion-icon aria-hidden="true" :icon="listOutline" />
-          <ion-label>Afgewerkte Taken</ion-label>
+          <ion-label>Gemaakte Taken Overzicht</ion-label>
         </ion-tab-button>
 
         <ion-tab-button tab="userinfo" href="/tabs/userinfo">
